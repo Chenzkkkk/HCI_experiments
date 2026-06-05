@@ -127,7 +127,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .excludePathPatterns("/seckill/*/exposer").excludePathPatterns("/register")
                 .excludePathPatterns("/upload/**").excludePathPatterns("/goods-img/**")
                 .excludePathPatterns("/common/**").excludePathPatterns("/mall/**").excludePathPatterns("/admin/**")
-                .excludePathPatterns("/tianai/**");
+                .excludePathPatterns("/tianai/**").excludePathPatterns("/shopguide/**");
 
         // 添加一个拦截器，拦截以/admin为前缀的url路径（后台登陆拦截）
         registry.addInterceptor(new AdminLoginInterceptor()).addPathPatterns("/admin/**")

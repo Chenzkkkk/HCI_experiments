@@ -18,7 +18,9 @@
                     <a href="##" class="qqq" th:text="${searchPageCategoryVO.secondLevelCategoryName}">newbee-mall</a>
                     <div>
                         <th:block th:each="thirdLevelCategory : ${searchPageCategoryVO.thirdLevelCategoryList}">
-                            <a th:href="@{${'/search?goodsCategoryId='+thirdLevelCategory.categoryId}}"
+                            <a data-sg-category="true"
+                               th:href="@{${'/search?goodsCategoryId='+thirdLevelCategory.categoryId}}"
+                               th:attr="data-sg-category-id=${thirdLevelCategory.categoryId},data-sg-category-name=${thirdLevelCategory.categoryName}"
                                th:text="${thirdLevelCategory.categoryName}">newbee-mall</a>
                         </th:block>
                     </div>
@@ -68,11 +70,12 @@
         </th:block>
         <th:block th:unless="${#lists.isEmpty(pageResult.records)}">
             <th:block th:each="goods : ${pageResult.records}">
-                <div class="item_card_frame">
-                    <div class="item_card"><a th:href="@{'/goods/detail/'+${goods.goodsId}}" target="_blank">
+                <div class="item_card_frame"
+                     data-sg-product="true"
+                     th:attr="data-sg-product-id=${goods.goodsId},data-sg-product-name=${goods.goodsName},data-sg-product-intro=${goods.goodsIntro},data-sg-product-price=${goods.sellingPrice},data-sg-section='search'">
+                    <div class="item_card"><a th:href="@{'/goods/detail/'+${goods.goodsId}}">
                         <img th:src="@{${goods.goodsCoverImg}}" th:alt="${goods.goodsName}"></a></div>
                     <div class="item_brand text-truncate"><a th:href="@{'/goods/detail/'+${goods.goodsId}}"
-                                                             target="_blank"
                                                              th:title="${goods.goodsName}"
                                                              th:text="${goods.goodsName}">newbee.ltd</a></div>
                     <div class="item_sub_intro text-truncate" th:title="${goods.goodsIntro}" th:text="${goods.goodsIntro}">newbee.ltd</div>
@@ -115,6 +118,6 @@
 <!-- jQuery -->
 <script th:src="@{/admin/plugins/jquery/jquery.min.js}"></script>
 <script th:inline="javascript"> var _ctx = [[@{/}]]; </script>
-<script th:src="@{/mall/js/search.js}" type="text/javascript"></script>
+<script th:src="@{/mall/js/search.js(v='20260603-strict-pool')}" type="text/javascript"></script>
 </body>
 </html>

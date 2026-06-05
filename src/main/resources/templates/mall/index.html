@@ -23,7 +23,9 @@
                                     <dd>
                                         <th:block th:each="thirdLevelCategory : ${secondLevelCategory.subCategoryVOS}">
                                             <em><a href="#"
-                                                   th:href="@{'/search?goodsCategoryId='+${thirdLevelCategory.categoryId}}">
+                                                   data-sg-category="true"
+                                                   th:href="@{'/search?goodsCategoryId='+${thirdLevelCategory.categoryId}}"
+                                                   th:attr="data-sg-category-id=${thirdLevelCategory.categoryId},data-sg-category-name=${thirdLevelCategory.categoryName}">
                                                 <th:block th:text="${thirdLevelCategory.categoryName}"></th:block>
                                             </a></em>
                                         </th:block>
@@ -70,7 +72,9 @@
         <!-- 已配置热销商品则显示配置内容 -->
         <th:block th:unless="${#lists.isEmpty(hotGoodses)}">
             <th:block th:each="hotGoodse : ${hotGoodses}">
-                <div class="hot-image">
+                <div class="hot-image"
+                     data-sg-product="true"
+                     th:attr="data-sg-product-id=${hotGoodse.goodsId},data-sg-product-name=${hotGoodse.goodsName},data-sg-product-intro=${hotGoodse.goodsIntro},data-sg-product-price=${hotGoodse.sellingPrice},data-sg-product-tag=${hotGoodse.tag},data-sg-section='hot'">
                     <a th:href="@{'/goods/detail/'+${hotGoodse.goodsId}}">
                         <img th:src="@{${hotGoodse.goodsCoverImg}}" th:alt="${hotGoodse.goodsName}">
                         <p class="name text-truncate" th:title="${hotGoodse.goodsName}"
@@ -87,7 +91,8 @@
             <!-- 已配置新品则显示配置内容 -->
             <th:block th:unless="${#lists.isEmpty(newGoodses)}">
                 <th:block th:each="newGoods : ${newGoodses}">
-                    <li>
+                    <li data-sg-product="true"
+                        th:attr="data-sg-product-id=${newGoods.goodsId},data-sg-product-name=${newGoods.goodsName},data-sg-product-intro=${newGoods.goodsIntro},data-sg-product-price=${newGoods.sellingPrice},data-sg-product-tag=${newGoods.tag},data-sg-section='new'">
                         <a th:href="@{'/goods/detail/'+${newGoods.goodsId}}">
                             <img th:src="@{${newGoods.goodsCoverImg}}" th:alt="${newGoods.goodsName}">
                             <p class="name text-truncate" th:title="${newGoods.goodsName}" th:text="${newGoods.goodsName}">NewBeeMall</p>
@@ -107,7 +112,8 @@
             <!-- 已配置推荐商品则显示配置内容 -->
             <th:block th:unless="${#lists.isEmpty(recommendGoodses)}">
                 <th:block th:each="recommendGoods : ${recommendGoodses}">
-                    <li>
+                    <li data-sg-product="true"
+                        th:attr="data-sg-product-id=${recommendGoods.goodsId},data-sg-product-name=${recommendGoods.goodsName},data-sg-product-intro=${recommendGoods.goodsIntro},data-sg-product-price=${recommendGoods.sellingPrice},data-sg-product-tag=${recommendGoods.tag},data-sg-section='recommend'">
                         <a th:href="@{'/goods/detail/'+${recommendGoods.goodsId}}">
                             <div class="info discount" th:text="${recommendGoods.tag}">
                                 新品
@@ -126,6 +132,7 @@
             </th:block>
         </ul>
     </div>
+    <section id="shopguide-product-pool" class="sg-product-pool-section"></section>
 </slot>
 <div th:replace="mall/footer::footer-fragment"></div>
 <!-- jQuery -->
@@ -138,6 +145,6 @@
 <script th:src="@{/admin/plugins/sweetalert/sweetalert.min.js}"></script>
 <script th:src="@{/mall/js/index.js}" type="text/javascript"></script>
 <script th:inline="javascript"> var _ctx = [[@{/}]]; </script>
-<script th:src="@{/mall/js/search.js}" type="text/javascript"></script>
+<script th:src="@{/mall/js/search.js(v='20260603-strict-pool')}" type="text/javascript"></script>
 </body>
 </html>

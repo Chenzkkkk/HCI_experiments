@@ -6,10 +6,22 @@ logs/
 upload/
 .mysql-data/
 mysql-data/
+.compile-libs/
+.shopguide-jar-stage/
+shopguide-data/
+analysis-output/
+docs/
+图/
+*.docx
+*.pptx
+*.pdf
 *.log
 .env
 .env.*
 !.env.example
+__pycache__/
+*.py[cod]
+问题
 
 ### OS / editor cache ###
 .DS_Store

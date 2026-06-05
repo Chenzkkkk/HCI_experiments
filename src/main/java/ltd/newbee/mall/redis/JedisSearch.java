@@ -76,8 +76,20 @@ public class JedisSearch {
 
     public SearchResult search(String goodsIdxName, SearchObjVO searchObjVO, Page<SearchPageGoodsVO> page) {
         String keyword = searchObjVO.getKeyword();
-        // 查询商品名、商品介绍包含搜索词，同时是上架状态的商品
-        String queryKey = String.format("(@goodsName:(%s)) | (@goodsIntro:(%s) | @tag:{%s}) @goodsSellStatus:[0 0]", keyword, keyword, keyword);
+        List<String> filters = new ArrayList<>();
+        if (StringUtils.isNotBlank(keyword)) {
+            String safeKeyword = sanitizeSearchKeyword(keyword);
+            if (StringUtils.isNotBlank(safeKeyword)) {
+                filters.add(String.format("((@goodsName:(%s)) | (@goodsIntro:(%s)) | (@tag:{%s}))",
+                        safeKeyword, safeKeyword, sanitizeTagKeyword(keyword)));
+            }
+        }
+        if (searchObjVO.getGoodsCategoryId() != null) {
+            Long goodsCategoryId = searchObjVO.getGoodsCategoryId();
+            filters.add(String.format("@goodsCategoryId:[%d %d]", goodsCategoryId, goodsCategoryId));
+        }
+        filters.add("@goodsSellStatus:[0 0]");
+        String queryKey = filters.isEmpty() ? "*" : String.join(" ", filters);
         Query q = new Query(queryKey);
         String sort = searchObjVO.getSidx();
         String order = searchObjVO.getOrder();
@@ -87,6 +99,17 @@ public class JedisSearch {
         q.setLanguage(Constants.GOODS_IDX_LANGUAGE);
         q.limit((int) page.offset(), (int) page.getSize());
         return client.ftSearch(goodsIdxName, q);
+    }
+
+    private String sanitizeSearchKeyword(String keyword) {
+        return keyword.trim()
+                .replaceAll("[^\\p{L}\\p{N}\\s]", " ")
+                .replaceAll("\\s+", " ");
+    }
+
+    private String sanitizeTagKeyword(String keyword) {
+        String value = sanitizeSearchKeyword(keyword).replaceAll("\\s+", "\\\\ ");
+        return StringUtils.defaultIfBlank(value, "none");
     }
 
     /**
